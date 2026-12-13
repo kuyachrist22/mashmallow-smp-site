@@ -1,16 +1,15 @@
 export const server = {host:"mashmallow.usga.me", port:18864, discord:"https://discord.gg/Yx52gWcw5B"};
 export const roles=['Owner','Developer','Admin','Moderator','Staff','Helper','Streamer'];
 export const qualities=['Automatic','Ultra','Balanced','Performance','Low Data'];
-export const leaderboardKeys=['top-vote','top-balance','top-kill','top-death','top-claim'];
 export const catalog=[
- ['Survival Multiplayer','Build a base, explore new biomes and survive the night with friends.','grass'],
+ ['Peaceful Survival','Build a base, explore new biomes and enjoy a peaceful survival world with friends.','grass'],
  ['Java & Bedrock','Play in the same world from either edition of Minecraft.','portal'],
  ['Land Claiming','Claim a spot for your base and protect the things you build.','shield'],
  ['PvP Arena','Take friendly rivalries to a designated combat zone.','sword'],
  ['Economy','Earn in-game currency and trade with other players.','coin'],
  ['Custom Cosmetics','Give your character a look of your own.','star'],
  ['Player Shops','Run a shop and trade goods with other players.','chest'],
- ['Rank Progression','Unlock new ranks through play.','star'],
+ ['Grindable Ranks','Unlock new ranks by playing, completing goals and growing with the community.','star'],
  ['Daily Quests','Take on fresh challenges each day.','book'],
  ['Boss Battles','Team up to defeat powerful bosses.','sword'],
  ['Custom Enchantments','Discover new enchantments for your gear.','book'],
@@ -40,5 +39,5 @@ export const rules=[
  ['No unauthorized selling','Do not conduct unauthorized real-money transactions or sell server-related assets or services.']
  ]
 ];
-export const defaults={welcome:'Your sweetest Minecraft adventure begins here.',quality:'Automatic',fps:45,players:false,ranks:false,maintenance:false,notice:'',features:[0,1,2,3],groups:roles.map(r=>[r.toLowerCase(),r]),bios:[],gallery:[],announcements:[],tutorials:[],descriptions:rules.map(list=>list.map(r=>r[1]))};
-export const initial={status:'unavailable',updated:null,version:null,online:null,max:null,uptime:null,java:null,bedrock:null,players:[],staff:[],staffSynced:false,leaderboards:Object.fromEntries(leaderboardKeys.map(key=>[key,[]])),leaderboardsSynced:false,config:defaults};
+export const defaults={welcome:'Your sweetest Minecraft adventure begins here.',quality:'Automatic',fps:45,players:false,ranks:false,maintenance:false,notice:'',features:[0,5,9,10,7],groups:roles.map(r=>[r.toLowerCase(),r]),bios:[],gallery:[],tutorials:[],descriptions:rules.map(list=>list.map(r=>r[1]))};
+export const initial={status:'unavailable',updated:null,version:null,online:null,max:null,uptime:null,java:null,bedrock:null,players:[],staff:[],staffSynced:false,config:defaults};

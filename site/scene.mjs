@@ -98,21 +98,7 @@ export async function mount(stage,mode,fps,signal,fail){
    gl.uniform4f(body,-.06+.09*sin(t*.29),2.99+.1*cos(t*.5),.29,.01);gl.uniform4f(spin,t*.16,1,1,-1.5);piece('islet');
    for(let i=0;i<2;i++){gl.uniform4f(body,(i?6.7:-.66)+.14*cos(t*.35),i?2.85+.085*sin(t):-.12+.12*sin(t*.53),i?.56:.38,.07);gl.uniform4f(spin,.2*sin(t*.35),1,1,-1.4);piece('cloud')}
   }
-  for(let i=0;i<2;i++){
-   const s=i?1:-1,phase=t*1.86+i*2.6,age=t-jump[i],u=min(1,age/cfg.duration),hop=sin(PI*u)**2;
-   const flight=cfg.jump*hop+.115*sin(PI*2*u)**2,breath=cfg.breath*sin(phase);
-   const squash=breath-.09*sin(4*PI*u)*(1-u)-.095*Math.exp(-((u-.88)**2)/.0025);
-   const tilt=s*.078+cfg.tilt*sin(phase*.69)+px*.036+s*.16*hop;
-   gl.uniform4f(body,3.53+1.146*s+px*.045,.58+flight+cfg.float*sin(phase)+s*-.032+squash,1.034,tilt);
-   gl.uniform4f(spin,-s*.07+px*cfg.turn+.055*sin(phase*.67),1-squash*.54,1+squash,i*.023);
-   shadows[i].style.transform='scale('+(1-flight*.36)+')';
-   piece(i+'-body',0,0,0,0,1,1-i);
-   piece(i+'-wave',1.045*s,-.16,.35,-s*(.79+cfg.wave*sin(phase*1.58)+.5*hop*sin(15*age)));
-   if(i)piece('1-sakura',.691,.905,.934,.26+.12*sin(t*1.72));
-   if(t-blink[i]>.13)blink[i]=t+cfg.blinkMin+Math.random()*cfg.blinkExtra;
-   const open=max(.055,min(1,abs(t-blink[i])/.095));
-   for(let a of [-1,1])piece(i+(a<0?'-eyeL':'-eyeR'),a*.411+px*.043,.314+py*.06,.937,0,open,0,1)
-  }
+  // The hero now focuses on the sakura island artwork; no character overlays.
  }
  function animate(ms){
   if(signal.aborted||!active||document.hidden)return;
@@ -133,8 +119,6 @@ export async function mount(stage,mode,fps,signal,fail){
    p.animate([{}, {transform:'translate('+Math.cos(a)*l+'px,'+(-70+sin(a)*l)+'px) rotate(120deg)'},{transform:'translate('+cos(a)*l*1.35+'px,'+(cfg.gravity*.5+sin(a)*l)+'px) rotate(250deg)',opacity:0}],{duration:990,easing:'ease-out'}).onfinish=()=>p.remove()
   }
  }
- stage.querySelectorAll('.mascot').forEach((b,i)=>on(b,'click',()=>celebrate(i)));
- on(window,'mallowparty',()=>{celebrate(0);celebrate(1)});
  signal.addEventListener('abort',()=>{cancelAnimationFrame(frame);io.disconnect();size.disconnect();canvas.remove();gl.getExtension('WEBGL_lose_context')?.loseContext()},{once:true});
  draw();tick();stage.querySelector('.plate').src=plate.src;stage.classList.add('live');resume()
 }
