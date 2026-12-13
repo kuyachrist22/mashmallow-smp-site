@@ -153,7 +153,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 document.addEventListener('pointermove',e=>{let c=e.target.closest('.feature,.person');if(!c||motion.matches)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');c.style.setProperty('--r',(x-.5)*5+'deg')});
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b||motion.matches)return;const p=document.createElement('i');p.className='ripple';b.append(p);setTimeout(()=>p.remove(),600)});
 motion.addEventListener('change',()=>{if(route==='home')startScene()});
-window.addEventListener('hashchange',navigate);apply(live);navigate();connect();checkServer();setInterval(checkServer,60000);
+window.addEventListener('hashchange',navigate);apply(live);navigate();connect();checkServer();if(typeof setInterval==='function')setInterval(checkServer,60000);
 
 
 
