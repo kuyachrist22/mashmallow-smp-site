@@ -125,10 +125,10 @@ if('IntersectionObserver' in window){const paused=new IntersectionObserver(entri
 function stopScene(){controller?.abort();stage.classList.remove('live');loader.hidden=true}
 async function startScene(){
  stopScene();let ac=controller=new AbortController(),mode=quality();$('#graphicsAlert').hidden=true;
- $('.plate').src='art/island.webp';document.body.classList.toggle('minimal',mode==='Low Data');
+ $('.plate').src=mode==='Low Data'?'art/lite.webp':'art/still.webp';document.body.classList.toggle('minimal',mode==='Low Data');
  if(mode==='Low Data')return;
  loader.hidden=false;$('progress').value=0;
- const fail=()=>{if(ac.signal.aborted)return;stopScene();$('.plate').src='art/island.webp';$('#graphicsAlert').hidden=false;$('#graphicsAlert').innerHTML='<button class="quiet" data-action="retry3d">3D unavailable · Retry</button>'};
+ const fail=()=>{if(ac.signal.aborted)return;stopScene();$('.plate').src='art/still.webp';$('#graphicsAlert').hidden=false;$('#graphicsAlert').innerHTML='<button class="quiet" data-action="retry3d">3D unavailable · Retry</button>'};
  const timeout=setTimeout(fail,12000);ac.signal.addEventListener('abort',()=>clearTimeout(timeout));
  try{const m=await import('./scene.mjs');if(!ac.signal.aborted)await m.mount(stage,mode,Math.min(live.config.fps,mode==='Performance'?25:60),ac.signal,fail)}catch{fail()}finally{clearTimeout(timeout);if(controller===ac)loader.hidden=true}
 }

@@ -75,7 +75,7 @@ export async function mount(stage,mode,fps,signal,fail){
  const on=(target,name,fn)=>target.addEventListener(name,fn,{signal});
  on(canvas,'webglcontextlost',e=>{e.preventDefault();if(!signal.aborted)fail()});
  if(signal.aborted)return;
- const plate=new Image();plate.src='art/island.webp';
+ const plate=new Image();plate.src='art/still.webp';
  let step=0;const tick=()=>{if(!signal.aborted)stage.querySelector('progress').value=++step};
  const get=async url=>{let r=await fetch(url,{signal});if(!r.ok)throw Error('Asset unavailable');return r};
  const [bytes,cfg]=await Promise.all([get('models/mallow'+(low?'-lite':'')+'.glb').then(r=>r.arrayBuffer()).then(b=>{tick();return b}),get('animations/idle.json').then(r=>r.json()).then(b=>{tick();return b}),plate.decode().then(tick)]);
