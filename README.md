@@ -12,7 +12,7 @@ It contains the server introduction, joining guide, rules, voting links, wiki/tu
 4. Open **Settings → Pages** and choose **GitHub Actions** if GitHub asks for a publishing source.
 5. Wait for the `Deploy static site to GitHub Pages` workflow to finish.
 
-The published version is intentionally static. Live online status, the bridge, admin editing, and automatic leaderboards remain on the backend host and are not included here.
+The published version is intentionally static. The home page performs a public, client-side server check through mcstatus.io; the bridge, admin editing, and automatic player data remain on the backend host and are not included here.
 
 Never upload `.env`, `bridge.key`, access tokens, passwords, or database files.
 
